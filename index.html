@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbearia Monteiro · Campinas</title>
+<meta name="description" content="Barbearia Monteiro em Campinas. Corte, barba e acabamento com nota 5,0 no Google. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#000;
+    --ink:#0d0d0d;
+    --panel:#141414;
+    --line:rgba(255,255,255,.12);
+    --white:#f6f4ef;
+    --muted:#a3a09a;
+    --gold:#d4ab45;
+    --gold-hi:#f0d27a;
+    --gold-lo:#a07a24;
+    --gold-grad:linear-gradient(135deg,var(--gold-hi),var(--gold) 45%,var(--gold-lo));
+    --radius:4px;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Montserrat",system-ui,sans-serif;
+    background:var(--black);color:var(--white);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(var(--wrap),100% - 48px);margin-inline:auto}
+
+  /* ---------- Botões ---------- */
+  .btn{
+    position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;
+    padding:15px 28px;border-radius:var(--radius);
+    font-weight:600;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-gold{background:var(--gold-grad);color:#111}
+  .btn-gold::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    transform:translateX(-120%);transition:transform .7s ease;
+  }
+  .btn-gold:hover::after{transform:translateX(120%)}
+  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px rgba(212,171,69,.6)}
+  .btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    transition:background .35s ease,border-color .35s ease,padding .35s ease;
+    padding:22px 0;border-bottom:1px solid transparent;
+  }
+  header.scrolled{background:rgba(0,0,0,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:12px 0;border-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .brand img{height:46px;width:auto;mix-blend-mode:lighten;transition:height .35s ease}
+  header.scrolled .brand img{height:38px}
+  .menu{display:flex;align-items:center;gap:34px;font-size:.78rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase}
+  .menu a:not(.btn){position:relative;color:#d8d5cf}
+  .menu a:not(.btn)::after{
+    content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;
+    background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .3s ease;
+  }
+  .menu a:not(.btn):hover{color:var(--white)}
+  .menu a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+  .menu .btn{padding:11px 20px}
+  .burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;position:relative}
+  .burger span,.burger span::before,.burger span::after{
+    position:absolute;left:9px;width:22px;height:1.5px;background:var(--white);transition:.3s ease;content:""
+  }
+  .burger span{top:19px}
+  .burger span::before{top:-7px;left:0}
+  .burger span::after{top:7px;left:0}
+  .nav-open .burger span{background:transparent}
+  .nav-open .burger span::before{top:0;transform:rotate(45deg)}
+  .nav-open .burger span::after{top:0;transform:rotate(-45deg)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;align-items:center;
+    position:relative;overflow:hidden;padding:140px 0 110px;isolation:isolate;
+  }
+  .hero-bg{position:absolute;inset:0;z-index:-1;background:#0a0a0a}
+  .hero-bg img{
+    width:100%;height:100%;object-fit:cover;object-position:center 40%;
+    transform:scale(1.12);animation:kenburns 18s ease-out forwards;
+  }
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.72) 45%,rgba(0,0,0,.35) 100%),
+      linear-gradient(0deg,#000 0%,transparent 35%);
+  }
+  .hero-content{max-width:var(--wrap)}
+  .hero h1{
+    margin-top:22px;font-size:clamp(2.6rem,7vw,5.4rem);font-weight:700;line-height:1.02;
+    letter-spacing:-.01em;text-transform:uppercase;max-width:12ch;
+  }
+  .hero h1 em{
+    font-style:normal;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.tag{margin-top:26px;max-width:480px;color:#c9c6bf;font-size:1.06rem}
+  .hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .rating{
+    margin-top:44px;display:inline-flex;align-items:center;gap:12px;
+    padding:10px 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    background:rgba(0,0,0,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    font-size:.8rem;letter-spacing:.06em;color:#d8d5cf;
+  }
+  .rating b{color:var(--white)}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:.95rem}
+  .hero-in{opacity:0;animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) var(--d,0s) forwards}
+  .scroll-hint{
+    position:absolute;left:50%;bottom:28px;width:1px;height:56px;background:var(--line);overflow:hidden;
+  }
+  .scroll-hint::after{
+    content:"";position:absolute;left:0;top:-40%;width:100%;height:40%;background:var(--gold);
+    animation:drip 2.2s ease-in-out infinite;
+  }
+  @keyframes kenburns{to{transform:scale(1)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes drip{to{top:110%}}
+
+  /* ---------- Seções ---------- */
+  section{padding:120px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:14px;color:var(--gold);
+    font-size:.74rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  h2{
+    font-size:clamp(1.9rem,4vw,2.9rem);font-weight:700;line-height:1.15;
+    letter-spacing:.02em;text-transform:uppercase;margin-top:14px;
+  }
+  .lead{color:var(--muted);max-width:520px;margin-top:16px}
+  .head{margin-bottom:60px}
+  .head.center{text-align:center}
+  .head.center .lead{margin-inline:auto}
+
+
+  /* ---------- Serviços ---------- */
+  #servicos{background:var(--ink)}
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .service{
+    background:var(--ink);padding:40px 30px 36px;position:relative;
+    transition:background .35s ease;
+  }
+  .service::before{
+    content:"";position:absolute;left:0;top:0;height:2px;width:100%;
+    background:var(--gold-grad);transform:scaleX(0);transform-origin:left;transition:transform .45s ease;
+  }
+  .service:hover{background:#171717}
+  .service:hover::before{transform:scaleX(1)}
+  .service .num{font-size:.75rem;color:var(--gold);letter-spacing:.2em;font-weight:600}
+  .service h3{font-size:1.1rem;text-transform:uppercase;letter-spacing:.08em;margin:22px 0 10px}
+  .service p{color:var(--muted);font-size:.92rem}
+  .service .ico{width:34px;height:34px;color:var(--white);margin-top:26px;opacity:.85;transition:color .3s,transform .3s}
+  .service:hover .ico{color:var(--gold);transform:translateY(-3px)}
+  .services-cta{text-align:center;margin-top:48px}
+
+  /* ---------- Números ---------- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+  .stat{padding:10px 20px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat strong{
+    display:block;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:700;line-height:1;
+    background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat span{display:block;margin-top:12px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  #numeros{padding:90px 0;border-block:1px solid var(--line)}
+
+  /* ---------- Depoimentos ---------- */
+  .reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .review{
+    border:1px solid var(--line);border-radius:var(--radius);padding:34px 30px;
+    display:flex;flex-direction:column;gap:22px;transition:border-color .3s,transform .3s;
+  }
+  .review:hover{border-color:rgba(212,171,69,.5);transform:translateY(-4px)}
+  .review blockquote{font-size:1.02rem;line-height:1.65}
+  .review blockquote::before{content:"“";display:block;font-size:3rem;line-height:.6;color:var(--gold);margin-bottom:10px}
+  .review footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:.8rem;color:var(--muted);letter-spacing:.06em}
+  .review footer b{color:var(--white);font-weight:600}
+
+  /* ---------- Instagram ---------- */
+  #insta{background:var(--ink)}
+  .insta-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+  #insta .handle{display:inline-block;margin:22px 0 30px;color:var(--gold);font-weight:600;letter-spacing:.04em;transition:opacity .3s}
+  #insta .handle:hover{opacity:.75}
+  #insta .btn{display:flex;width:max-content}
+  .ig-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .ig-tile{position:relative;aspect-ratio:1;overflow:hidden;border-radius:var(--radius);background:var(--panel)}
+  .ig-tile:nth-child(even){transform:translateY(28px)}
+  .ig-tile.reveal:nth-child(even){transform:translateY(54px)}
+  .ig-tile.reveal.in:nth-child(even){transform:translateY(28px)}
+  .ig-tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35) brightness(.85);transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .ig-tile span{
+    position:absolute;inset:0;display:grid;place-items:center;color:var(--white);
+    background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.15));opacity:0;transition:opacity .4s;
+  }
+  .ig-tile span svg{width:30px;height:30px;transform:scale(.8);transition:transform .4s}
+  .ig-tile:hover img{transform:scale(1.07);filter:none}
+  .ig-tile:hover span{opacity:1}
+  .ig-tile:hover span svg{transform:none}
+
+  /* ---------- Localização ---------- */
+  .visit{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:stretch}
+  .info{display:flex;flex-direction:column;gap:30px}
+  .info-item{display:flex;gap:18px}
+  .info-item svg{width:22px;height:22px;color:var(--gold);flex:none;margin-top:3px}
+  .info-item h4{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+  .info-item p,.info-item a{font-size:1rem}
+  .info-item a:hover{color:var(--gold)}
+  .map{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;min-height:380px;background:var(--panel)}
+  .map iframe{width:100%;height:100%;min-height:380px;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{border-top:1px solid var(--line);padding:46px 0;font-size:.82rem;color:var(--muted)}
+  .site-footer .row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  .site-footer img{height:40px;mix-blend-mode:lighten}
+  .social{display:flex;gap:12px}
+  .social a{
+    width:42px;height:42px;border:1px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;transition:border-color .3s,color .3s;color:var(--white)
+  }
+  .social a:hover{border-color:var(--gold);color:var(--gold)}
+  .social svg{width:18px;height:18px}
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .wa-float{
+    position:fixed;right:22px;bottom:22px;z-index:60;width:58px;height:58px;border-radius:50%;
+    background:var(--gold-grad);color:#111;display:grid;place-items:center;
+    box-shadow:0 12px 30px -8px rgba(0,0,0,.7);transition:transform .3s;
+    opacity:0;pointer-events:none;transform:translateY(20px);
+  }
+  .wa-float.show{opacity:1;pointer-events:auto;transform:none}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float svg{width:28px;height:28px}
+  .wa-float::before{
+    content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold);
+    animation:ping 2.4s ease-out infinite;
+  }
+  @keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.6);opacity:0}}
+
+  /* ---------- Animação de entrada ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+  /* ---------- Responsivo ---------- */
+  @media (max-width:980px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .reviews{grid-template-columns:1fr}
+    .visit{grid-template-columns:1fr;gap:44px}
+  }
+  @media (max-width:760px){
+    section{padding:90px 0}
+    .burger{display:block}
+    .menu{
+      position:fixed;inset:0;background:rgba(0,0,0,.96);flex-direction:column;justify-content:center;gap:34px;
+      font-size:.95rem;opacity:0;pointer-events:none;transition:opacity .35s ease;
+    }
+    .nav-open .menu{opacity:1;pointer-events:auto}
+    .burger{z-index:2}
+    .services{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr}
+    .stat + .stat{border-left:0;border-top:1px solid var(--line);padding-top:30px;margin-top:20px}
+    .insta-grid{grid-template-columns:1fr;gap:48px}
+    .ig-tile:nth-child(even),.ig-tile.reveal.in:nth-child(even){transform:none}
+    .hero{padding:120px 0 100px}
+    .hero .actions .btn{flex:1 1 100%;justify-content:center}
+    .rating{font-size:.7rem;gap:8px;padding:9px 14px;white-space:nowrap;letter-spacing:.03em}
+    .rating .stars{font-size:.8rem;letter-spacing:1px}
+    .hero-bg::after{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.7) 45%,rgba(0,0,0,.55) 100%)}
+    .site-footer .row{flex-direction:column;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.hero-in{opacity:1;transform:none}
+    .hero-bg img{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Barbearia Monteiro — início">
+      <img src="assets/logo.jpg" alt="Barbearia Monteiro">
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#servicos">Serviços</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#visite">Localização</a>
+      <a class="btn btn-gold" data-wa href="#">Agendar</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=2000&q=75&auto=format" alt="" fetchpriority="high">
+    </div>
+    <div class="wrap hero-content">
+      <span class="eyebrow hero-in" style="--d:.2s">Barbearia em Campinas</span>
+      <h1 class="hero-in" style="--d:.35s">Seu estilo,<br><em>no detalhe.</em></h1>
+      <p class="tag hero-in" style="--d:.55s">Corte, barba e acabamento com quem entende do assunto. Ambiente de respeito, atendimento de primeira.</p>
+      <div class="actions hero-in" style="--d:.7s">
+        <a class="btn btn-gold" data-wa href="#">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5a11.8 11.8 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.1Zm-8.4 18a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4a9.8 9.8 0 1 1 8.2 4.5Zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg>
+          Agendar horário
+        </a>
+        <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+      </div>
+      <div class="rating hero-in" style="--d:.85s"><span class="stars">★★★★★</span><span><b>5,0</b> · 104 avaliações no Google</span></div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true"></div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="servicos">
+    <div class="wrap">
+      <div class="head center reveal">
+        <span class="eyebrow">Serviços</span>
+        <h2>O que a gente faz</h2>
+        <p class="lead">Tudo feito com calma, técnica e atenção. Consulte os valores pelo WhatsApp.</p>
+      </div>
+      <div class="services">
+        <article class="service reveal">
+          <span class="num">01</span>
+          <h3>Corte</h3>
+          <p>Do clássico ao degradê, cortes atualizados e pensados pro seu estilo.</p>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>
+        </article>
+        <article class="service reveal d1">
+          <span class="num">02</span>
+          <h3>Barba</h3>
+          <p>Modelagem, toalha quente e navalha pra um acabamento impecável.</p>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 21 14 10"/><path d="m14 10 4.5-4.5a2.1 2.1 0 0 1 3 3L17 13"/><path d="M14 10l3 3"/></svg>
+        </article>
+        <article class="service reveal d2">
+          <span class="num">03</span>
+          <h3>Corte + Barba</h3>
+          <p>O combo completo pra sair renovado da cadeira.</p>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8L3.5 9.2l5.9-.9Z"/></svg>
+        </article>
+        <article class="service reveal d3">
+          <span class="num">04</span>
+          <h3>Acabamentos</h3>
+          <p>Sobrancelha, pezinho e detalhes que fazem diferença.</p>
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20h16"/><path d="M6 16 16 6l2 2L8 18H6Z"/></svg>
+        </article>
+      </div>
+      <div class="services-cta reveal">
+        <a class="btn btn-gold" data-wa href="#">Quero agendar</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NÚMEROS -->
+  <section id="numeros">
+    <div class="wrap stats">
+      <div class="stat reveal"><strong data-count="5" data-decimals="1">5,0</strong><span>Nota no Google</span></div>
+      <div class="stat reveal d1"><strong data-count="104" data-prefix="+">+104</strong><span>Avaliações</span></div>
+      <div class="stat reveal d2"><strong>100%</strong><span>Atendimento no capricho</span></div>
+    </div>
+  </section>
+
+  <!-- DEPOIMENTOS -->
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="head reveal">
+        <span class="eyebrow">Depoimentos</span>
+        <h2>Quem corta,<br>recomenda</h2>
+      </div>
+      <div class="reviews">
+        <figure class="review reveal">
+          <blockquote>A melhor barbearia de Campinas e região, corto há anos e não troco por nada!</blockquote>
+          <footer><b>Denis M.</b><span class="stars">★★★★★</span></footer>
+        </figure>
+        <figure class="review reveal d1">
+          <blockquote>Lugar top, cortes atualizados e galera nota mil!!</blockquote>
+          <footer><b>Rodolpho W.</b><span class="stars">★★★★★</span></footer>
+        </figure>
+        <figure class="review reveal d2">
+          <blockquote>Ambiente agradável e ótimos profissionais!!</blockquote>
+          <footer><b>Cliente Google</b><span class="stars">★★★★★</span></footer>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section id="insta">
+    <div class="wrap insta-grid">
+      <div class="insta-text reveal">
+        <span class="eyebrow">Instagram</span>
+        <h2>Veja nossos<br>cortes</h2>
+        <p class="lead">Os trabalhos mais recentes, bastidores e novidades da casa. Segue lá pra acompanhar.</p>
+        <a class="handle" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener">@barbeariamonteirocampinas</a>
+        <a class="btn btn-gold" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+          Seguir no Instagram
+        </a>
+      </div>
+      <div class="ig-tiles">
+          <a class="ig-tile reveal d0" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener" aria-label="Corte com tesoura — ver no Instagram">
+            <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&h=600&fit=crop&q=70&auto=format" alt="Corte com tesoura" loading="lazy" width="600" height="600">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          </a>
+          <a class="ig-tile reveal d1" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener" aria-label="Degradê na máquina — ver no Instagram">
+            <img src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=600&h=600&fit=crop&q=70&auto=format" alt="Degradê na máquina" loading="lazy" width="600" height="600">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          </a>
+          <a class="ig-tile reveal d2" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener" aria-label="Barba na navalha — ver no Instagram">
+            <img src="https://images.unsplash.com/photo-1532710093739-9470acff878f?w=600&h=600&fit=crop&q=70&auto=format" alt="Barba na navalha" loading="lazy" width="600" height="600">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          </a>
+          <a class="ig-tile reveal d3" href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener" aria-label="Acabamento e desenho — ver no Instagram">
+            <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&h=600&fit=crop&q=70&auto=format" alt="Acabamento e desenho" loading="lazy" width="600" height="600">
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+          </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCALIZAÇÃO -->
+  <section id="visite">
+    <div class="wrap visit">
+      <div class="info">
+        <div class="reveal">
+          <span class="eyebrow">Visite</span>
+          <h2>Venha nos<br>conhecer</h2>
+        </div>
+        <div class="info-item reveal d1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div>
+            <h4>Endereço</h4>
+            <p>Av. Dr. André Tosello, 655<br>Jardim Paraíso de Viracopos · Campinas - SP<br>CEP 13052-120</p>
+          </div>
+        </div>
+        <div class="info-item reveal d2">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+          <div>
+            <h4>Contato</h4>
+            <a href="tel:+5519992282150">(19) 99228-2150</a>
+          </div>
+        </div>
+        <div class="reveal">
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Barbearia+Monteiro,+Av.+Dr.+Andr%C3%A9+Tosello,+655,+Campinas+-+SP" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <div class="map reveal d1">
+        <iframe title="Mapa — Barbearia Monteiro" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Barbearia+Monteiro,+Av.+Dr.+Andr%C3%A9+Tosello,+655,+Campinas+-+SP&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap row">
+    <img src="assets/logo.jpg" alt="Barbearia Monteiro">
+    <span>© <span id="ano"></span> Barbearia Monteiro · Campinas - SP</span>
+    <div class="social">
+      <a href="https://www.instagram.com/barbeariamonteirocampinas/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+      </a>
+      <a data-wa href="#" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5a11.8 11.8 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.1Zm-8.4 18a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4a9.8 9.8 0 1 1 8.2 4.5Z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa href="#" aria-label="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.5 23.5l5.9-1.5a11.8 11.8 0 0 0 5.6 1.4c6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.3-8.1Zm-8.4 18a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.5.9.9-3.4-.2-.4a9.8 9.8 0 1 1 8.2 4.5Zm5.4-7.3c-.3-.1-1.8-.9-2-1s-.5-.1-.7.2-.8 1-1 1.2-.4.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.5 13.5 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.8a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.2-.3-.3-.6-.4Z"/></svg>
+</a>
+
+<script>
+  // ===== Configuração rápida =====
+  const WHATSAPP = "5519992282150";
+  const MSG = "Olá! Gostaria de agendar um horário na Barbearia Monteiro.";
+
+  const waLink = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MSG)}`;
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink; a.target = "_blank"; a.rel = "noopener"; });
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  // Header ao rolar + botão flutuante
+  const header = document.getElementById("top");
+  const fab = document.querySelector(".wa-float");
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 40);
+    fab.classList.toggle("show", y > window.innerHeight * .6);
+  };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  // Menu mobile
+  const burger = document.getElementById("burger");
+  const toggleMenu = (open) => {
+    document.body.classList.toggle("nav-open", open);
+    burger.setAttribute("aria-expanded", open);
+  };
+  burger.addEventListener("click", () => toggleMenu(!document.body.classList.contains("nav-open")));
+  document.querySelectorAll("#menu a").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+
+  // Revelar ao rolar + contador
+  const countUp = (el) => {
+    const end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0), pre = el.dataset.prefix || "";
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => {
+      const p = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = pre + (end * e).toFixed(dec).replace(".", ",");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, {threshold:.18, rootMargin:"0px 0px -40px 0px"});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
